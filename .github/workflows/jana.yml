@@ -1,0 +1,22 @@
+name: Jana suara
+on:
+  push:
+    paths: [jana.py, .github/workflows/jana.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  jana:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+      - run: pip install edge-tts==7.4.3
+      - run: python jana.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add suara
+          git diff --cached --quiet || (git commit -m "Klip suara waktu solat" && git push)
